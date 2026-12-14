@@ -43,3 +43,6 @@ crashlytics-build.properties
 
 # OS files
 .DS_Store
+
+# Mono/Unity crash dumps
+mono_crash*.json
