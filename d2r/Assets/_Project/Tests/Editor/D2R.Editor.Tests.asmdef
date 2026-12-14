@@ -1,0 +1,27 @@
+{
+  "name": "D2R.Editor.Tests",
+  "rootNamespace": "D2R.Editor.Tests",
+  "references": [
+    "D2R.Editor",
+    "D2R.Game",
+    "Unity.InputSystem",
+    "Unity.AI.Navigation",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
