@@ -31,7 +31,7 @@ namespace D2R.Game.Tests.Movement
         }
 
         [UnityTest]
-        public IEnumerator DoubleClick_RunsAtOneAndAHalfTimesWalkSpeed()
+        public IEnumerator DoubleClick_RunsAtRunMultiplierTimesWalkSpeed()
         {
             float speed = 0f;
             float expectedRunSpeed = SandboxWorld.PlayerWalkSpeed * MovementSpeeds.DefaultRunMultiplier;
