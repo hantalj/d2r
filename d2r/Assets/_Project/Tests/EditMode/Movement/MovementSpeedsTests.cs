@@ -7,23 +7,23 @@ namespace D2R.Core.Tests.Movement
     public sealed class MovementSpeedsTests
     {
         [Test]
-        public void RunSpeed_DefaultMultiplier_IsOneAndAHalfTimesWalk()
+        public void RunSpeed_DefaultMultiplier_IsTwiceWalk()
         {
             var speeds = new MovementSpeeds(walkSpeed: 4f);
 
-            Assert.That(speeds.RunSpeed, Is.EqualTo(6f).Within(1e-5f));
+            Assert.That(speeds.RunSpeed, Is.EqualTo(8f).Within(1e-5f));
         }
 
         [Test]
         public void RunSpeed_CustomMultiplier_ScalesWalkSpeed()
         {
-            var speeds = new MovementSpeeds(walkSpeed: 5f, runMultiplier: 2f);
+            var speeds = new MovementSpeeds(walkSpeed: 5f, runMultiplier: 1.5f);
 
-            Assert.That(speeds.RunSpeed, Is.EqualTo(10f).Within(1e-5f));
+            Assert.That(speeds.RunSpeed, Is.EqualTo(7.5f).Within(1e-5f));
         }
 
         [TestCase(Gait.Walk, 4f)]
-        [TestCase(Gait.Run, 6f)]
+        [TestCase(Gait.Run, 8f)]
         public void SpeedFor_Gait_ReturnsMatchingSpeed(Gait gait, float expected)
         {
             var speeds = new MovementSpeeds(walkSpeed: 4f);

@@ -14,7 +14,7 @@ namespace D2R.Core.Tests.Movement
         private const float DoubleClickWindow = 0.3f;
         private const float DoubleClickMaxDistance = 1.5f;
         private const float WalkSpeed = 4f;
-        private const float RunSpeed = WalkSpeed * 1.5f;
+        private const float RunSpeed = WalkSpeed * 2f;
 
         private static readonly Vector3 PointA = new Vector3(5f, 0f, 5f);
         private static readonly Vector3 PointB = new Vector3(10f, 0f, 2f);
@@ -30,7 +30,7 @@ namespace D2R.Core.Tests.Movement
             _clock = new FakeClock();
             var settings = new ClickToMoveSettings(
                 RepathInterval, MinRepathDistance, MinMoveDistance, DoubleClickWindow, DoubleClickMaxDistance);
-            _controller = new ClickToMoveController(_mover, _clock, settings, new MovementSpeeds(WalkSpeed, 1.5f));
+            _controller = new ClickToMoveController(_mover, _clock, settings, new MovementSpeeds(WalkSpeed, 2f));
         }
 
         [Test]

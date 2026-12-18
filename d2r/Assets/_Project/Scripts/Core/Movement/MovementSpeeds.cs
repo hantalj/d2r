@@ -5,7 +5,7 @@ namespace D2R.Core.Movement
     /// <summary>Walk and run speeds. Running is always a multiple of walking.</summary>
     public sealed class MovementSpeeds
     {
-        public const float DefaultRunMultiplier = 1.5f;
+        public const float DefaultRunMultiplier = 2f;
 
         /// <param name="walkSpeed">Walking speed in metres per second.</param>
         /// <param name="runMultiplier">Run speed as a multiple of walk speed.</param>
