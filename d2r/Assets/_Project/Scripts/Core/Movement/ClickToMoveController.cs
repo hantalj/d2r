@@ -13,23 +13,34 @@ namespace D2R.Core.Movement
     /// <see cref="ClickToMoveSettings.RepathIntervalSeconds"/> and only when the cursor moved
     /// at least <see cref="ClickToMoveSettings.MinRepathDistance"/>. That keeps pathfinding
     /// requests cheap without making movement feel laggy.
+    /// <para>
+    /// A single click walks; a double-click runs. The gait is chosen on each press and kept
+    /// while the button stays held, so double-click-and-hold keeps running.
+    /// </para>
     /// </remarks>
     public sealed class ClickToMoveController
     {
         private readonly IMover _mover;
         private readonly IClock _clock;
         private readonly ClickToMoveSettings _settings;
+        private readonly MovementSpeeds _speeds;
+        private readonly DoubleClickDetector _doubleClick;
 
         private bool _wasButtonHeld;
         private Vector3? _lastDestination;
         private double _lastDestinationTime;
 
-        public ClickToMoveController(IMover mover, IClock clock, ClickToMoveSettings settings)
+        public ClickToMoveController(IMover mover, IClock clock, ClickToMoveSettings settings, MovementSpeeds speeds)
         {
             _mover = mover ?? throw new ArgumentNullException(nameof(mover));
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
+            _speeds = speeds ?? throw new ArgumentNullException(nameof(speeds));
+            _doubleClick = new DoubleClickDetector(clock, settings.DoubleClickWindowSeconds, settings.DoubleClickMaxDistance);
         }
+
+        /// <summary>Gait chosen by the most recent press.</summary>
+        public Gait CurrentGait { get; private set; } = Gait.Walk;
 
         /// <summary>Call once per frame.</summary>
         /// <param name="isButtonHeld">Whether the move button is currently down.</param>
@@ -38,6 +49,11 @@ namespace D2R.Core.Movement
         {
             bool justPressed = isButtonHeld && !_wasButtonHeld;
             _wasButtonHeld = isButtonHeld;
+
+            if (justPressed)
+            {
+                CurrentGait = _doubleClick.RegisterPress(groundPoint) ? Gait.Run : Gait.Walk;
+            }
 
             if (!isButtonHeld || !groundPoint.HasValue)
             {
@@ -56,7 +72,7 @@ namespace D2R.Core.Movement
                 return;
             }
 
-            _mover.MoveTo(target);
+            _mover.MoveTo(target, _speeds.SpeedFor(CurrentGait));
             _lastDestination = target;
             _lastDestinationTime = _clock.TimeSeconds;
         }

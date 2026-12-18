@@ -18,7 +18,7 @@ namespace D2R.Game.Movement
         public System.Numerics.Vector3 Position =>
             (transform.position - (Vector3.up * _agent.baseOffset)).ToNumerics();
 
-        public void MoveTo(System.Numerics.Vector3 destination)
+        public void MoveTo(System.Numerics.Vector3 destination, float speed)
         {
             if (!_agent.isOnNavMesh)
             {
@@ -26,6 +26,7 @@ namespace D2R.Game.Movement
                 return;
             }
 
+            _agent.speed = speed;
             _agent.SetDestination(destination.ToUnity());
         }
 

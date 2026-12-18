@@ -12,6 +12,8 @@ namespace D2R.Core.Movement
         Vector3 Position { get; }
 
         /// <summary>Starts moving towards <paramref name="destination"/>, replacing any previous destination.</summary>
-        void MoveTo(Vector3 destination);
+        /// <param name="destination">World point to move to.</param>
+        /// <param name="speed">Movement speed in metres per second.</param>
+        void MoveTo(Vector3 destination, float speed);
     }
 }

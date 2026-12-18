@@ -17,7 +17,7 @@ namespace D2R.Game.Sandbox
         /// <summary>Width and depth of the square ground, centred on the origin.</summary>
         public const float GroundSize = 40f;
 
-        public const float PlayerSpeed = 6f;
+        public const float PlayerWalkSpeed = ClickToMoveInput.DefaultWalkSpeed;
 
         /// <summary>Where the player's feet start: south of the wall.</summary>
         public static readonly Vector3 PlayerSpawn = new Vector3(0f, 0f, -8f);
@@ -138,7 +138,7 @@ namespace D2R.Game.Sandbox
             agent.baseOffset = PlayerHeight / 2f; // Capsule pivot is at its centre.
             agent.height = PlayerHeight;
             agent.radius = 0.5f;
-            agent.speed = PlayerSpeed;
+            agent.speed = PlayerWalkSpeed;
             agent.acceleration = 60f;
             agent.angularSpeed = 720f;
             agent.stoppingDistance = 0.1f;

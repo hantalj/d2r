@@ -12,6 +12,8 @@ namespace D2R.Game.Movement
     /// </summary>
     public sealed class ClickToMoveInput : MonoBehaviour
     {
+        public const float DefaultWalkSpeed = 6f;
+
         [Header("Input")]
         [SerializeField] private InputActionProperty _moveAction;
         [SerializeField] private InputActionProperty _pointAction;
@@ -31,6 +33,16 @@ namespace D2R.Game.Movement
         [SerializeField, Min(0.01f)] private float _repathIntervalSeconds = ClickToMoveSettings.DefaultRepathIntervalSeconds;
         [SerializeField, Min(0f)] private float _minRepathDistance = ClickToMoveSettings.DefaultMinRepathDistance;
         [SerializeField, Min(0f)] private float _minMoveDistance = ClickToMoveSettings.DefaultMinMoveDistance;
+        [Tooltip("Max seconds between the two clicks of a double-click (double-click runs).")]
+        [SerializeField, Min(0.05f)] private float _doubleClickWindowSeconds = ClickToMoveSettings.DefaultDoubleClickWindowSeconds;
+        [Tooltip("Max metres between the two clicks of a double-click.")]
+        [SerializeField, Min(0f)] private float _doubleClickMaxDistance = ClickToMoveSettings.DefaultDoubleClickMaxDistance;
+
+        [Header("Speed")]
+        [Tooltip("Walking speed in metres per second.")]
+        [SerializeField, Min(0.1f)] private float _walkSpeed = DefaultWalkSpeed;
+        [Tooltip("Run speed as a multiple of walk speed.")]
+        [SerializeField, Min(1f)] private float _runMultiplier = MovementSpeeds.DefaultRunMultiplier;
 
         private ClickToMoveController _controller;
 
@@ -75,8 +87,10 @@ namespace D2R.Game.Movement
                 return;
             }
 
-            var settings = new ClickToMoveSettings(_repathIntervalSeconds, _minRepathDistance, _minMoveDistance);
-            _controller = new ClickToMoveController(_mover, new UnityClock(), settings);
+            var settings = new ClickToMoveSettings(
+                _repathIntervalSeconds, _minRepathDistance, _minMoveDistance, _doubleClickWindowSeconds, _doubleClickMaxDistance);
+            var speeds = new MovementSpeeds(_walkSpeed, _runMultiplier);
+            _controller = new ClickToMoveController(_mover, new UnityClock(), settings, speeds);
         }
 
         private void OnEnable()
