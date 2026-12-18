@@ -95,6 +95,16 @@ namespace D2R.Editor.Tests.Sandbox
             Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(ScenePath));
         }
 
+        [Test]
+        public void DefaultScenePath_IsInsideGitIgnoredGeneratedFolder()
+        {
+            // The editor's working directory is the Unity project root, where .gitignore lives.
+            string gitignore = System.IO.File.ReadAllText(".gitignore");
+
+            Assert.That(SandboxSceneBuilder.DefaultScenePath, Does.StartWith(SandboxSceneBuilder.GeneratedFolder + "/"));
+            Assert.That(gitignore, Does.Contain("/[Aa]ssets/_Project/Generated/"), "Generated output must not be committed.");
+        }
+
         private static void AssertActionReference(SerializedObject serialized, string field, string expectedAction)
         {
             var reference = serialized.FindProperty($"{field}.m_Reference").objectReferenceValue as InputActionReference;
