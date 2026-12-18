@@ -51,7 +51,7 @@ namespace D2R.Game.Tests.Cameras
             Vector3 startCameraPosition = World.Camera.transform.position;
             Vector3 destination = SandboxWorld.PlayerSpawn + new Vector3(6f, 0f, 0f);
 
-            World.Player.MoveTo(destination.ToNumerics());
+            World.Player.MoveTo(destination.ToNumerics(), SandboxWorld.PlayerWalkSpeed);
             yield return WaitFrames(60);
 
             Vector3 cameraMoved = World.Camera.transform.position - startCameraPosition;

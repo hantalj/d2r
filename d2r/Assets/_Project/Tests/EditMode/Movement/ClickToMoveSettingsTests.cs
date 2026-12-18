@@ -14,6 +14,21 @@ namespace D2R.Core.Tests.Movement
             Assert.That(settings.RepathIntervalSeconds, Is.EqualTo(ClickToMoveSettings.DefaultRepathIntervalSeconds));
             Assert.That(settings.MinRepathDistance, Is.EqualTo(ClickToMoveSettings.DefaultMinRepathDistance));
             Assert.That(settings.MinMoveDistance, Is.EqualTo(ClickToMoveSettings.DefaultMinMoveDistance));
+            Assert.That(settings.DoubleClickWindowSeconds, Is.EqualTo(ClickToMoveSettings.DefaultDoubleClickWindowSeconds));
+            Assert.That(settings.DoubleClickMaxDistance, Is.EqualTo(ClickToMoveSettings.DefaultDoubleClickMaxDistance));
+        }
+
+        [TestCase(0f)]
+        [TestCase(-0.1f)]
+        public void Constructor_NonPositiveDoubleClickWindow_Throws(float window)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new ClickToMoveSettings(doubleClickWindowSeconds: window));
+        }
+
+        [Test]
+        public void Constructor_NegativeDoubleClickDistance_Throws()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new ClickToMoveSettings(doubleClickMaxDistance: -1f));
         }
 
         [TestCase(0f)]

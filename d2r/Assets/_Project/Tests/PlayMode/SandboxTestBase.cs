@@ -72,6 +72,25 @@ namespace D2R.Game.Tests
             }
         }
 
+        /// <summary>Presses and releases the left mouse button over <paramref name="worldPoint"/>, one frame apart.</summary>
+        protected IEnumerator Click(Vector3 worldPoint)
+        {
+            Input.Set(Mouse.position, ScreenPointOf(worldPoint));
+            Input.Press(Mouse.leftButton);
+            yield return null;
+            Input.Release(Mouse.leftButton);
+            yield return null;
+        }
+
+        /// <summary>Average horizontal speed of the player over the next <paramref name="frames"/> frames.</summary>
+        protected IEnumerator MeasurePlayerSpeed(int frames, Action<float> result)
+        {
+            Vector3 start = PlayerFeet;
+            yield return WaitFrames(frames);
+            Vector3 delta = PlayerFeet - start;
+            result(new Vector2(delta.x, delta.z).magnitude / (frames * FrameSeconds));
+        }
+
         protected Vector3 PlayerFeet =>
             World.Player.transform.position - (Vector3.up * World.Player.GetComponent<NavMeshAgent>().baseOffset);
 

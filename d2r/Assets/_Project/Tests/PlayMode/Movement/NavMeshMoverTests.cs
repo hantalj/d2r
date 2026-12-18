@@ -17,7 +17,7 @@ namespace D2R.Game.Tests.Movement
         {
             Vector3 destination = SandboxWorld.PlayerSpawn + new Vector3(6f, 0f, 0f);
 
-            World.Player.MoveTo(destination.ToNumerics());
+            World.Player.MoveTo(destination.ToNumerics(), SandboxWorld.PlayerWalkSpeed);
             yield return WaitUntil(() => HorizontalDistanceToPlayer(destination) < ArrivalTolerance);
 
             Assert.That(HorizontalDistanceToPlayer(destination), Is.LessThan(ArrivalTolerance));
@@ -30,7 +30,7 @@ namespace D2R.Game.Tests.Movement
             Vector3 destination = new Vector3(SandboxWorld.PlayerSpawn.x, 0f, 8f);
             var agent = World.Player.GetComponent<NavMeshAgent>();
 
-            World.Player.MoveTo(destination.ToNumerics());
+            World.Player.MoveTo(destination.ToNumerics(), SandboxWorld.PlayerWalkSpeed);
             yield return WaitUntil(() => !agent.pathPending);
 
             Assert.That(agent.path.corners.Length, Is.GreaterThan(2), "Path should bend around the wall, not go straight.");
@@ -38,6 +38,16 @@ namespace D2R.Game.Tests.Movement
             yield return WaitUntil(() => HorizontalDistanceToPlayer(destination) < ArrivalTolerance);
 
             Assert.That(HorizontalDistanceToPlayer(destination), Is.LessThan(ArrivalTolerance));
+        }
+
+        [Test]
+        public void MoveTo_WithSpeed_SetsAgentSpeed()
+        {
+            var agent = World.Player.GetComponent<NavMeshAgent>();
+
+            World.Player.MoveTo((SandboxWorld.PlayerSpawn + new Vector3(5f, 0f, 0f)).ToNumerics(), speed: 9f);
+
+            Assert.That(agent.speed, Is.EqualTo(9f));
         }
 
         [Test]

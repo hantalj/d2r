@@ -17,7 +17,7 @@ namespace D2R.Game.Sandbox
         /// <summary>Width and depth of the square ground, centred on the origin.</summary>
         public const float GroundSize = 40f;
 
-        public const float PlayerSpeed = 6f;
+        public const float PlayerWalkSpeed = ClickToMoveInput.DefaultWalkSpeed;
 
         /// <summary>Where the player's feet start: south of the wall.</summary>
         public static readonly Vector3 PlayerSpawn = new Vector3(0f, 0f, -8f);
@@ -34,6 +34,10 @@ namespace D2R.Game.Sandbox
         };
 
         private const float PlayerHeight = 2f;
+
+        // At 1000 m/s² the agent reaches run speed in under 0.01 s and brakes within ~4 cm,
+        // so auto-braking near the destination is not noticeable.
+        private const float SnappyAcceleration = 1000f;
 
         private SandboxWorld(GameObject root, NavMeshMover player, ClickToMoveInput clickToMove, Camera camera, IsometricCameraFollow cameraFollow)
         {
@@ -138,8 +142,11 @@ namespace D2R.Game.Sandbox
             agent.baseOffset = PlayerHeight / 2f; // Capsule pivot is at its centre.
             agent.height = PlayerHeight;
             agent.radius = 0.5f;
-            agent.speed = PlayerSpeed;
-            agent.acceleration = 60f;
+            agent.speed = PlayerWalkSpeed;
+            // "Snappy" ARPG feel: full speed within a frame. Lower Acceleration on the
+            // NavMeshAgent in the Inspector to bring back a gradual start. Facing is made
+            // instant by NavMeshMover; AngularSpeed only applies if that is switched off.
+            agent.acceleration = SnappyAcceleration;
             agent.angularSpeed = 720f;
             agent.stoppingDistance = 0.1f;
 
