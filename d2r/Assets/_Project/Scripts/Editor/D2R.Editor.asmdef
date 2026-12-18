@@ -1,0 +1,21 @@
+{
+  "name": "D2R.Editor",
+  "rootNamespace": "D2R.Editor",
+  "references": [
+    "D2R.Core",
+    "D2R.Game",
+    "Unity.InputSystem",
+    "Unity.AI.Navigation"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
