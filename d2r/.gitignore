@@ -44,5 +44,9 @@ crashlytics-build.properties
 # OS files
 .DS_Store
 
+# Assets generated from code (e.g. D2R > Build Sandbox Scene); rebuild instead of committing
+/[Aa]ssets/_Project/Generated/
+/[Aa]ssets/_Project/Generated.meta
+
 # Mono/Unity crash dumps
 mono_crash*.json

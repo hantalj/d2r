@@ -15,9 +15,17 @@ namespace D2R.Editor.Sandbox
     /// Editor menu that builds the Sandbox scene from <see cref="SandboxWorld"/> and saves it,
     /// together with its baked NavMesh, so it can be opened and played.
     /// </summary>
+    /// <remarks>
+    /// Output goes to <see cref="GeneratedFolder"/>, which is git-ignored: the scene is fully
+    /// reproducible from code, and each rebuild assigns new object IDs, so committing it would
+    /// only add noisy diffs. Run the menu after cloning or after changing <see cref="SandboxWorld"/>.
+    /// </remarks>
     public static class SandboxSceneBuilder
     {
-        public const string DefaultScenePath = "Assets/_Project/Scenes/Sandbox.unity";
+        /// <summary>Git-ignored folder for assets generated from code.</summary>
+        public const string GeneratedFolder = "Assets/_Project/Generated";
+
+        public const string DefaultScenePath = GeneratedFolder + "/Sandbox.unity";
         public const string ControlsPath = "Assets/_Project/Input/GameplayControls.inputactions";
 
         private const string MoveActionPath = "Gameplay/Move";
@@ -32,7 +40,6 @@ namespace D2R.Editor.Sandbox
             }
 
             Build(DefaultScenePath);
-            AddToBuildSettings(DefaultScenePath);
             Debug.Log($"Sandbox scene built at {DefaultScenePath}. Press Play and left-click to move.");
         }
 
@@ -123,18 +130,6 @@ namespace D2R.Editor.Sandbox
             string parent = Path.GetDirectoryName(folder).Replace('\\', '/');
             EnsureFolderExists(parent);
             AssetDatabase.CreateFolder(parent, Path.GetFileName(folder));
-        }
-
-        private static void AddToBuildSettings(string scenePath)
-        {
-            if (EditorBuildSettings.scenes.Any(s => s.path == scenePath))
-            {
-                return;
-            }
-
-            EditorBuildSettings.scenes = EditorBuildSettings.scenes
-                .Prepend(new EditorBuildSettingsScene(scenePath, enabled: true))
-                .ToArray();
         }
     }
 }
